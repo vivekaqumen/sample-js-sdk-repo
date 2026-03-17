@@ -1,0 +1,6 @@
+{
+  "name": "payhub-sdk",
+  "version": "2.4.0",
+  "description": "PayHub SDK — payment processing, subscriptions, and refunds",
+  "main": "src/index.ts"
+}
