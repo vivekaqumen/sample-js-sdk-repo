@@ -8,7 +8,6 @@ const SUPPORTED_CURRENCIES: Record<string, { symbol: string; decimals: number; n
 };
 
 export function validateCurrency(currency: string | null | undefined): boolean {
-  if (!currency) return false;
   return currency.toUpperCase() in SUPPORTED_CURRENCIES;
 }
 
