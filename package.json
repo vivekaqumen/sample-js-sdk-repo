@@ -2,5 +2,11 @@
   "name": "payhub-sdk",
   "version": "2.4.0",
   "description": "PayHub SDK — payment processing, subscriptions, and refunds",
-  "main": "src/index.ts"
+  "main": "src/index.ts",
+  "devDependencies": {
+    "@types/jest": "^30.0.0",
+    "jest": "^30.3.0",
+    "ts-jest": "^29.4.6",
+    "typescript": "^5.9.3"
+  }
 }
