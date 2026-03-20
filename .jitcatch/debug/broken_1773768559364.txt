@@ -1,0 +1,93 @@
+Function: validateCurrency
+Hypothesis: should return false for null input
+Classification: broken
+Base status: fail
+PR status: fail
+
+=== TEST CODE ===
+import { validateCurrency } from './src/utils/currency';
+
+describe('JiTCatch: validateCurrency', () => {
+  // Hypothesis: The function should return false for null input.
+  test('should return false for null input', () => {
+    expect(validateCurrency(null)).toBe(false);
+  });
+
+  // Hypothesis: The function should return false for undefined input.
+  test('should return false for undefined input', () => {
+    expect(validateCurrency(undefined)).toBe(false);
+  });
+
+  // Hypothesis: The function should return false for an empty string input.
+  test('should return false for empty string input', () => {
+    expect(validateCurrency('')).toBe(false);
+  });
+
+  // Hypothesis: The function should handle non-string inputs gracefully and return false.
+  test('should return false for non-string inputs', () => {
+    expect(validateCurrency(123)).toBe(false);
+    expect(validateCurrency({})).toBe(false);
+    expect(validateCurrency([])).toBe(false);
+  });
+
+  // Hypothesis: The function should return false for a string that is not a supported currency.
+  test('should return false for unsupported currency', () => {
+    expect(validateCurrency('XYZ')).toBe(false);
+  });
+});
+
+=== BASE OUTPUT ===
+FAIL .jitcatch/tests/catching_test_1773768556998.test.ts
+  ● Test suite failed to run
+
+    [96m.jitcatch/tests/catching_test_1773768556998.test.ts[0m:[93m21[0m:[93m29[0m - [91merror[0m[90m TS2345: [0mArgument of type 'number' is not assignable to parameter of type 'string'.
+
+    [7m21[0m     expect(validateCurrency(123)).toBe(false);
+    [7m  [0m [91m                            ~~~[0m
+    [96m.jitcatch/tests/catching_test_1773768556998.test.ts[0m:[93m22[0m:[93m29[0m - [91merror[0m[90m TS2345: [0mArgument of type '{}' is not assignable to parameter of type 'string'.
+
+    [7m22[0m     expect(validateCurrency({})).toBe(false);
+    [7m  [0m [91m                            ~~[0m
+    [96m.jitcatch/tests/catching_test_1773768556998.test.ts[0m:[93m23[0m:[93m29[0m - [91merror[0m[90m TS2345: [0mArgument of type 'undefined[]' is not assignable to parameter of type 'string'.
+
+    [7m23[0m     expect(validateCurrency([])).toBe(false);
+    [7m  [0m [91m                            ~~[0m
+
+Test Suites: 1 failed, 1 total
+Tests:       0 total
+Snapshots:   0 total
+Time:        0.783 s
+Ran all test suites matching /Users/vivek/Desktop/jitcatch/sample-repos/js-sdk-repo/.jitcatch/base/.jitcatch/tests/catching_test_1773768556998.test.ts.
+(node:9916) Warning: `--localstorage-file` was provided without a valid path
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+Base error: FAIL .jitcatch/tests/catching_test_1773768556998.test.ts   ● Test suite failed to run     [96m.jitcatch/tests/catching_test_1773768556998.test.ts[0m:[93m21[0m:[93m29[0m - [91merror[0m[90m TS2
+
+=== PR OUTPUT ===
+FAIL .jitcatch/tests/catching_test_1773768558202.test.ts
+  ● Test suite failed to run
+
+    [96m.jitcatch/tests/catching_test_1773768558202.test.ts[0m:[93m21[0m:[93m29[0m - [91merror[0m[90m TS2345: [0mArgument of type 'number' is not assignable to parameter of type 'string'.
+
+    [7m21[0m     expect(validateCurrency(123)).toBe(false);
+    [7m  [0m [91m                            ~~~[0m
+    [96m.jitcatch/tests/catching_test_1773768558202.test.ts[0m:[93m22[0m:[93m29[0m - [91merror[0m[90m TS2345: [0mArgument of type '{}' is not assignable to parameter of type 'string'.
+
+    [7m22[0m     expect(validateCurrency({})).toBe(false);
+    [7m  [0m [91m                            ~~[0m
+    [96m.jitcatch/tests/catching_test_1773768558202.test.ts[0m:[93m23[0m:[93m29[0m - [91merror[0m[90m TS2345: [0mArgument of type 'undefined[]' is not assignable to parameter of type 'string'.
+
+    [7m23[0m     expect(validateCurrency([])).toBe(false);
+    [7m  [0m [91m                            ~~[0m
+
+Test Suites: 1 failed, 1 total
+Tests:       0 total
+Snapshots:   0 total
+Time:        0.731 s
+Ran all test suites matching /Users/vivek/Desktop/jitcatch/sample-repos/js-sdk-repo/.jitcatch/tests/catching_test_1773768558202.test.ts.
+(node:9948) Warning: `--localstorage-file` was provided without a valid path
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+PR error: FAIL .jitcatch/tests/catching_test_1773768558202.test.ts   ● Test suite failed to run     [96m.jitcatch/tests/catching_test_1773768558202.test.ts[0m:[93m21[0m:[93m29[0m - [91merror[0m[90m TS2

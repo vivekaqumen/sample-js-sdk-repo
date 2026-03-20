@@ -1,0 +1,128 @@
+Function: formatAmount
+Hypothesis: should throw error for unsupported currency
+Classification: broken
+Base status: fail
+PR status: fail
+
+=== TEST CODE ===
+// JiTCatch: formatAmount
+
+import { formatAmount } from './src/utils/currency';
+
+describe('JiTCatch: formatAmount', () => {
+  // Hypothesis: The function should throw an error for unsupported currencies. 
+  // If the currency is not in SUPPORTED_CURRENCIES, it should throw.
+  test('should throw error for unsupported currency', () => {
+    expect(() => formatAmount(100, 'XYZ')).toThrow(Error);
+  });
+
+  // Hypothesis: The function should handle zero decimals correctly.
+  // If the currency has zero decimals, the amount should not be divided or formatted.
+  test('should handle zero decimals correctly', () => {
+    const SUPPORTED_CURRENCIES = {
+      JPY: { symbol: '¥', decimals: 0 }
+    };
+    const result = formatAmount(100, 'JPY');
+    expect(result).toBe('¥100');
+  });
+
+  // Hypothesis: The function should format the amount correctly for currencies with decimals.
+  // The amount should be divided by the correct power of 10 and formatted with the correct number of decimal places.
+  test('should format amount correctly for currencies with decimals', () => {
+    const SUPPORTED_CURRENCIES = {
+      USD: { symbol: '$', decimals: 2 }
+    };
+    const result = formatAmount(12345, 'USD');
+    expect(result).toBe('$123.45');
+  });
+
+  // Hypothesis: The function should handle negative amounts correctly.
+  // Negative amounts should be formatted with a negative sign.
+  test('should handle negative amounts correctly', () => {
+    const SUPPORTED_CURRENCIES = {
+      EUR: { symbol: '€', decimals: 2 }
+    };
+    const result = formatAmount(-12345, 'EUR');
+    expect(result).toBe('€-123.45');
+  });
+
+  // Hypothesis: The function should handle large numbers correctly.
+  // Large numbers should not cause overflow or formatting errors.
+  test('should handle large numbers correctly', () => {
+    const SUPPORTED_CURRENCIES = {
+      BTC: { symbol: '₿', decimals: 8 }
+    };
+    const result = formatAmount(123456789012345, 'BTC');
+    expect(result).toBe('₿1234567.89012345');
+  });
+});
+
+=== BASE OUTPUT ===
+(node:20802) Warning: `--localstorage-file` was provided without a valid path
+(Use `node --trace-warnings ...` to show where the warning was created)
+FAIL .jitcatch/tests/catching_test_1773808109693.test.ts
+  JiTCatch: formatAmount
+    ✓ should throw error for unsupported currency (4 ms)
+    ✓ should handle zero decimals correctly (1 ms)
+    ✓ should format amount correctly for currencies with decimals
+    ✓ should handle negative amounts correctly
+    ✕ should handle large numbers correctly
+
+  ● JiTCatch: formatAmount › should handle large numbers correctly
+
+    Unsupported currency: BTC
+
+      15 | export function formatAmount(amountInSmallestUnit: number, currency: string): string {
+      16 |   const config = SUPPORTED_CURRENCIES[currency.toUpperCase()];
+    > 17 |   if (!config) throw new Error(`Unsupported currency: ${currency}`);
+         |                      ^
+      18 |   if (config.decimals === 0) {
+      19 |     return `${config.symbol}${amountInSmallestUnit}`;
+      20 |   }
+
+      at formatAmount (src/utils/currency.ts:17:22)
+      at Object.<anonymous> (.jitcatch/tests/catching_test_1773808109693.test.ts:48:32)
+
+Test Suites: 1 failed, 1 total
+Tests:       1 failed, 4 passed, 5 total
+Snapshots:   0 total
+Time:        0.726 s
+Ran all test suites matching /Users/vivek/Desktop/jitcatch/sample-repos/js-sdk-repo/.jitcatch/base/.jitcatch/tests/catching_test_1773808109693.test.ts.
+
+
+Base error: (node:20802) Warning: `--localstorage-file` was provided without a valid path (Use `node --trace-warnings ...` to show where the warning was created) FAIL .jitcatch/tests/catching_test_1773808109693.t
+
+=== PR OUTPUT ===
+(node:20833) Warning: `--localstorage-file` was provided without a valid path
+(Use `node --trace-warnings ...` to show where the warning was created)
+FAIL .jitcatch/tests/catching_test_1773808110714.test.ts
+  JiTCatch: formatAmount
+    ✓ should throw error for unsupported currency (5 ms)
+    ✓ should handle zero decimals correctly
+    ✓ should format amount correctly for currencies with decimals
+    ✓ should handle negative amounts correctly (1 ms)
+    ✕ should handle large numbers correctly
+
+  ● JiTCatch: formatAmount › should handle large numbers correctly
+
+    Unsupported currency: BTC
+
+      14 | export function formatAmount(amountInSmallestUnit: number, currency: string): string {
+      15 |   const config = SUPPORTED_CURRENCIES[currency.toUpperCase()];
+    > 16 |   if (!config) throw new Error(`Unsupported currency: ${currency}`);
+         |                      ^
+      17 |   if (config.decimals === 0) {
+      18 |     return `${config.symbol}${amountInSmallestUnit}`;
+      19 |   }
+
+      at formatAmount (src/utils/currency.ts:16:22)
+      at Object.<anonymous> (.jitcatch/tests/catching_test_1773808110714.test.ts:48:32)
+
+Test Suites: 1 failed, 1 total
+Tests:       1 failed, 4 passed, 5 total
+Snapshots:   0 total
+Time:        0.729 s
+Ran all test suites matching /Users/vivek/Desktop/jitcatch/sample-repos/js-sdk-repo/.jitcatch/tests/catching_test_1773808110714.test.ts.
+
+
+PR error: (node:20833) Warning: `--localstorage-file` was provided without a valid path (Use `node --trace-warnings ...` to show where the warning was created) FAIL .jitcatch/tests/catching_test_1773808110714.t

@@ -1,0 +1,156 @@
+Function: PaymentProcessor.calculateFee
+Hypothesis: should return zero fee and net amount equal to input when amount is zero
+Classification: broken
+Base status: fail
+PR status: fail
+
+=== TEST CODE ===
+import { PaymentProcessor } from './src/payments/processor';
+
+describe('JiTCatch: calculateFee', () => {
+  let paymentProcessor;
+
+  beforeEach(() => {
+    paymentProcessor = new PaymentProcessor();
+    paymentProcessor.feeSchedule = { percentageFee: 0.05, fixedFee: 2 };
+  });
+
+  // Hypothesis: The function should handle zero amount correctly.
+  it('should return zero fee and net amount equal to input when amount is zero', () => {
+    const result = paymentProcessor.calculateFee(0);
+    expect(result.fee).toBe(0);
+    expect(result.net).toBe(0);
+  });
+
+  // Hypothesis: The function should handle negative amounts gracefully.
+  it('should return a fee and net amount that reflect a negative input amount', () => {
+    const result = paymentProcessor.calculateFee(-100);
+    expect(result.fee).toBeLessThan(0);
+    expect(result.net).toBeGreaterThan(-100);
+  });
+
+  // Hypothesis: The function should handle large amounts without overflow.
+  it('should correctly calculate fee and net for large amounts', () => {
+    const largeAmount = Number.MAX_SAFE_INTEGER;
+    const result = paymentProcessor.calculateFee(largeAmount);
+    expect(result.fee).toBeGreaterThan(0);
+    expect(result.net).toBeLessThan(largeAmount);
+  });
+
+  // Hypothesis: The function should not throw an error for non-integer amounts.
+  it('should handle non-integer amounts correctly', () => {
+    const result = paymentProcessor.calculateFee(100.75);
+    expect(result.fee).toBeGreaterThan(0);
+    expect(result.net).toBeLessThan(100.75);
+  });
+
+  // Hypothesis: The function should not throw an error when feeSchedule is undefined.
+  it('should handle undefined feeSchedule gracefully', () => {
+    paymentProcessor.feeSchedule = undefined;
+    expect(() => paymentProcessor.calculateFee(100)).not.toThrow();
+  });
+});
+
+=== BASE OUTPUT ===
+(node:5842) Warning: `--localstorage-file` was provided without a valid path
+(Use `node --trace-warnings ...` to show where the warning was created)
+FAIL .jitcatch/tests/catching_test_1773760156181.test.ts
+  ● JiTCatch: calculateFee › should return zero fee and net amount equal to input when amount is zero
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 0
+    Received: 2
+
+      12 |   it('should return zero fee and net amount equal to input when amount is zero', () => {
+      13 |     const result = paymentProcessor.calculateFee(0);
+    > 14 |     expect(result.fee).toBe(0);
+         |                        ^
+      15 |     expect(result.net).toBe(0);
+      16 |   });
+      17 |
+
+      at Object.<anonymous> (.jitcatch/tests/catching_test_1773760156181.test.ts:14:24)
+
+  ● JiTCatch: calculateFee › should handle undefined feeSchedule gracefully
+
+    expect(received).not.toThrow()
+
+    Error name:    "TypeError"
+    Error message: "Cannot read properties of undefined (reading 'percentageFee')"
+
+          66 |
+          67 |   calculateFee(amount: number): { fee: number; net: number } {
+        > 68 |     const percentFee = amount * this.feeSchedule.percentageFee;
+             |                                                  ^
+          69 |     const totalFee = Math.round(percentFee + this.feeSchedule.fixedFee);
+          70 |     return {
+          71 |       fee: totalFee,
+
+      at PaymentProcessor.calculateFee (src/payments/processor.ts:68:50)
+      at .jitcatch/tests/catching_test_1773760156181.test.ts:43:35
+      at Object.<anonymous> (../../node_modules/expect/build/index.js:1824:9)
+      at Object.throwingMatcher [as toThrow] (../../node_modules/expect/build/index.js:2235:93)
+      at Object.<anonymous> (.jitcatch/tests/catching_test_1773760156181.test.ts:43:58)
+      at Object.<anonymous> (.jitcatch/tests/catching_test_1773760156181.test.ts:43:58)
+
+Test Suites: 1 failed, 1 total
+Tests:       2 failed, 3 passed, 5 total
+Snapshots:   0 total
+Time:        0.734 s
+Ran all test suites matching /Users/vivek/Desktop/jitcatch/sample-repos/js-sdk-repo/.jitcatch/base/.jitcatch/tests/catching_test_1773760156181.test.ts.
+
+
+Base error: Expected: 0, Received: 2
+
+=== PR OUTPUT ===
+(node:5873) Warning: `--localstorage-file` was provided without a valid path
+(Use `node --trace-warnings ...` to show where the warning was created)
+FAIL .jitcatch/tests/catching_test_1773760157303.test.ts
+  ● JiTCatch: calculateFee › should return zero fee and net amount equal to input when amount is zero
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 0
+    Received: 2
+
+      12 |   it('should return zero fee and net amount equal to input when amount is zero', () => {
+      13 |     const result = paymentProcessor.calculateFee(0);
+    > 14 |     expect(result.fee).toBe(0);
+         |                        ^
+      15 |     expect(result.net).toBe(0);
+      16 |   });
+      17 |
+
+      at Object.<anonymous> (.jitcatch/tests/catching_test_1773760157303.test.ts:14:24)
+
+  ● JiTCatch: calculateFee › should handle undefined feeSchedule gracefully
+
+    expect(received).not.toThrow()
+
+    Error name:    "TypeError"
+    Error message: "Cannot read properties of undefined (reading 'percentageFee')"
+
+          57 |
+          58 |   calculateFee(amount: number): { fee: number; net: number } {
+        > 59 |     const percentFee = amount * this.feeSchedule.percentageFee;
+             |                                                  ^
+          60 |     const totalFee = Math.round(percentFee + this.feeSchedule.fixedFee);
+          61 |     return {
+          62 |       fee: totalFee,
+
+      at PaymentProcessor.calculateFee (src/payments/processor.ts:59:50)
+      at .jitcatch/tests/catching_test_1773760157303.test.ts:43:35
+      at Object.<anonymous> (node_modules/expect/build/index.js:1824:9)
+      at Object.throwingMatcher [as toThrow] (node_modules/expect/build/index.js:2235:93)
+      at Object.<anonymous> (.jitcatch/tests/catching_test_1773760157303.test.ts:43:58)
+      at Object.<anonymous> (.jitcatch/tests/catching_test_1773760157303.test.ts:43:58)
+
+Test Suites: 1 failed, 1 total
+Tests:       2 failed, 3 passed, 5 total
+Snapshots:   0 total
+Time:        0.714 s
+Ran all test suites matching /Users/vivek/Desktop/jitcatch/sample-repos/js-sdk-repo/.jitcatch/tests/catching_test_1773760157303.test.ts.
+
+
+PR error: Expected: 0, Received: 2

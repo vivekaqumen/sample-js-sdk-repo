@@ -1,0 +1,83 @@
+Function: formatAmount
+Hypothesis: should throw an error if currency is null
+Classification: broken
+Base status: fail
+PR status: fail
+
+=== TEST CODE ===
+import { formatAmount } from './src/utils/currency';
+
+describe("JiTCatch: formatAmount", () => {
+
+  // Hypothesis: The function should handle null or undefined currency gracefully by throwing an error.
+  test("should throw an error if currency is null", () => {
+    expect(() => formatAmount(1000, null)).toThrow(Error);
+  });
+
+  // Hypothesis: The function should handle null or undefined currency gracefully by throwing an error.
+  test("should throw an error if currency is undefined", () => {
+    expect(() => formatAmount(1000, undefined)).toThrow(Error);
+  });
+
+  // Hypothesis: The function should not coerce non-string currency to string and should throw an error.
+  test("should throw an error if currency is a number", () => {
+    expect(() => formatAmount(1000, 123)).toThrow(Error);
+  });
+
+  // Hypothesis: The function should handle very large numbers without losing precision.
+  test("should format large numbers correctly", () => {
+    const largeNumber = 123456789012345;
+    const currency = 'USD';
+    const expectedOutput = '$1234567890123.45'; // Assuming 2 decimal places for USD
+    expect(formatAmount(largeNumber, currency)).toBe(expectedOutput);
+  });
+
+  // Hypothesis: The function should handle negative numbers correctly.
+  test("should format negative numbers correctly", () => {
+    const negativeAmount = -12345;
+    const currency = 'USD';
+    const expectedOutput = '$-123.45'; // Assuming 2 decimal places for USD
+    expect(formatAmount(negativeAmount, currency)).toBe(expectedOutput);
+  });
+
+});
+
+=== BASE OUTPUT ===
+FAIL .jitcatch/tests/catching_test_1773768529774.test.ts
+  ● Test suite failed to run
+
+    [96m.jitcatch/tests/catching_test_1773768529774.test.ts[0m:[93m17[0m:[93m37[0m - [91merror[0m[90m TS2345: [0mArgument of type 'number' is not assignable to parameter of type 'string'.
+
+    [7m17[0m     expect(() => formatAmount(1000, 123)).toThrow(Error);
+    [7m  [0m [91m                                    ~~~[0m
+
+Test Suites: 1 failed, 1 total
+Tests:       0 total
+Snapshots:   0 total
+Time:        0.726 s
+Ran all test suites matching /Users/vivek/Desktop/jitcatch/sample-repos/js-sdk-repo/.jitcatch/base/.jitcatch/tests/catching_test_1773768529774.test.ts.
+(node:9831) Warning: `--localstorage-file` was provided without a valid path
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+Base error: FAIL .jitcatch/tests/catching_test_1773768529774.test.ts   ● Test suite failed to run     [96m.jitcatch/tests/catching_test_1773768529774.test.ts[0m:[93m17[0m:[93m37[0m - [91merror[0m[90m TS2
+
+=== PR OUTPUT ===
+FAIL .jitcatch/tests/catching_test_1773768530907.test.ts
+  ● Test suite failed to run
+
+    [96m.jitcatch/tests/catching_test_1773768530907.test.ts[0m:[93m17[0m:[93m37[0m - [91merror[0m[90m TS2345: [0mArgument of type 'number' is not assignable to parameter of type 'string'.
+
+    [7m17[0m     expect(() => formatAmount(1000, 123)).toThrow(Error);
+    [7m  [0m [91m                                    ~~~[0m
+
+Test Suites: 1 failed, 1 total
+Tests:       0 total
+Snapshots:   0 total
+Time:        0.724 s
+Ran all test suites matching /Users/vivek/Desktop/jitcatch/sample-repos/js-sdk-repo/.jitcatch/tests/catching_test_1773768530907.test.ts.
+(node:9863) Warning: `--localstorage-file` was provided without a valid path
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+PR error: FAIL .jitcatch/tests/catching_test_1773768530907.test.ts   ● Test suite failed to run     [96m.jitcatch/tests/catching_test_1773768530907.test.ts[0m:[93m17[0m:[93m37[0m - [91merror[0m[90m TS2

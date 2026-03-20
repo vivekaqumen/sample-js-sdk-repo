@@ -1,0 +1,70 @@
+Function: formatAmount
+Hypothesis: should correctly format amount for currency with zero decimals
+Classification: broken
+Failure kind: retryable
+Base status: fail
+PR status: pass
+
+=== TEST CODE ===
+import { formatAmount } from './src/utils/currency';
+
+// Hypothesis: Catches if the developer forgot to remove the decimals check for zero
+describe("JiTCatch: formatAmount", () => {
+  it("should correctly format amount for currency with zero decimals", () => {
+    // Mocking the SUPPORTED_CURRENCIES object
+    const SUPPORTED_CURRENCIES = {
+      JPY: { symbol: '¥', decimals: 0 }
+    };
+
+    // Base behavior: JPY should be formatted with division by 100
+    const amountInSmallestUnit = 12345; // 123.45 in base version
+    const currency = 'JPY';
+    const expectedOutput = '¥123.45';
+
+    // Override the global SUPPORTED_CURRENCIES in the test environment
+    global.SUPPORTED_CURRENCIES = SUPPORTED_CURRENCIES;
+
+    const result = formatAmount(amountInSmallestUnit, currency);
+    expect(result).toBe(expectedOutput);
+  });
+});
+
+=== BASE OUTPUT ===
+ts-jest[ts-jest-transformer] (WARN) Define `ts-jest` config under `globals` is deprecated. Please do
+transform: {
+    <transform_regex>: ['ts-jest', { /* ts-jest config goes here in Jest */ }],
+},
+See more at https://kulshekhar.github.io/ts-jest/docs/getting-started/presets#advanced
+(node:37584) Warning: `--localstorage-file` was provided without a valid path
+(Use `node --trace-warnings ...` to show where the warning was created)
+FAIL .jitcatch/tests/catching_test_1773861315099.test.ts
+  JiTCatch: formatAmount
+    ✕ should correctly format amount for currency with zero decimals (2 ms)
+
+  ● JiTCatch: formatAmount › should correctly format amount for currency with zero decimals
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "¥123.45"
+    Received: "¥12345"
+
+      18 |
+      19 |     const result = formatAmount(amountInSmallestUnit, currency);
+    > 20 |     expect(result).toBe(expectedOutput);
+         |                    ^
+      21 |   });
+      22 | });
+
+      at Object.<anonymous> (.jitcatch/tests/catching_test_1773861315099.test.ts:20:20)
+
+Test Suites: 1 failed, 1 total
+Tests:       1 failed, 1 total
+Snapshots:   0 total
+Time:        0.733 s
+Ran all test suites matching /Users/vivek/Desktop/jitcatch/sample-repos/js-sdk-repo/.jitcatch/base/.jitcatch/tests/catching_test_1773861315099.test.ts.
+
+
+Base error: Expected: "¥123.45", Received: "¥12345"
+
+=== PR OUTPUT ===
+(skipped — base failed pre-flight)

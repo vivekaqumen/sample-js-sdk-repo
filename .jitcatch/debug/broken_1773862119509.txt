@@ -1,0 +1,76 @@
+Function: convertCurrency
+Hypothesis: should throw an error if fromCurrency is not supported
+Classification: broken
+Failure kind: infra_error
+Base status: fail
+PR status: pass
+
+=== TEST CODE ===
+import { convertCurrency } from './src/utils/currency';
+
+describe("JiTCatch: convertCurrency", () => {
+  // Hypothesis: Catches incorrect validation logic for currency codes
+  it("should throw an error if fromCurrency is not supported", () => {
+    expect(() => {
+      convertCurrency(100, 'XYZ', 'USD', 1.2);
+    }).toThrowError(/Invalid source currency/);
+  });
+
+  it("should throw an error if toCurrency is not supported", () => {
+    expect(() => {
+      convertCurrency(100, 'USD', 'XYZ', 1.2);
+    }).toThrowError(/Invalid target currency/);
+  });
+});
+
+=== BASE OUTPUT ===
+ts-jest[ts-jest-transformer] (WARN) Define `ts-jest` config under `globals` is deprecated. Please do
+transform: {
+    <transform_regex>: ['ts-jest', { /* ts-jest config goes here in Jest */ }],
+},
+See more at https://kulshekhar.github.io/ts-jest/docs/getting-started/presets#advanced
+(node:38678) Warning: `--localstorage-file` was provided without a valid path
+(Use `node --trace-warnings ...` to show where the warning was created)
+FAIL .jitcatch/tests/catching_test_1773862118478.test.ts
+  JiTCatch: convertCurrency
+    ✕ should throw an error if fromCurrency is not supported (1 ms)
+    ✕ should throw an error if toCurrency is not supported
+
+  ● JiTCatch: convertCurrency › should throw an error if fromCurrency is not supported
+
+    TypeError: expect(...).toThrowError is not a function
+
+       6 |     expect(() => {
+       7 |       convertCurrency(100, 'XYZ', 'USD', 1.2);
+    >  8 |     }).toThrowError(/Invalid source currency/);
+         |        ^
+       9 |   });
+      10 |
+      11 |   it("should throw an error if toCurrency is not supported", () => {
+
+      at Object.<anonymous> (.jitcatch/tests/catching_test_1773862118478.test.ts:8:8)
+
+  ● JiTCatch: convertCurrency › should throw an error if toCurrency is not supported
+
+    TypeError: expect(...).toThrowError is not a function
+
+      12 |     expect(() => {
+      13 |       convertCurrency(100, 'USD', 'XYZ', 1.2);
+    > 14 |     }).toThrowError(/Invalid target currency/);
+         |        ^
+      15 |   });
+      16 | });
+
+      at Object.<anonymous> (.jitcatch/tests/catching_test_1773862118478.test.ts:14:8)
+
+Test Suites: 1 failed, 1 total
+Tests:       2 failed, 2 total
+Snapshots:   0 total
+Time:        0.73 s
+Ran all test suites matching /Users/vivek/Desktop/jitcatch/sample-repos/js-sdk-repo/.jitcatch/base/.jitcatch/tests/catching_test_1773862118478.test.ts.
+
+
+Base error: expect(...).toThrowError is not a function
+
+=== PR OUTPUT ===
+(skipped — base failed pre-flight)

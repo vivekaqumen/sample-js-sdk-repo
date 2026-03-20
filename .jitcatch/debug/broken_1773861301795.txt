@@ -1,0 +1,62 @@
+Function: PaymentProcessor.validatePayment
+Hypothesis: should return an error if amount is not a number
+Classification: broken
+Failure kind: infra_error
+Base status: fail
+PR status: pass
+
+=== TEST CODE ===
+import { validatePayment } from './src/payments/processor';
+
+describe("JiTCatch: validatePayment", () => {
+  // Hypothesis: Catches the mistake where the integer check for amount was removed but forgot to ensure amount is a number
+  it("should return an error if amount is not a number", () => {
+    const request = {
+      amount: "100", // Mistake: amount is a string instead of a number
+      currency: "USD",
+      merchantId: "merchant123",
+      customerId: "customer456"
+    };
+
+    const errors = validatePayment(request as any); // Casting to bypass TypeScript checks
+    expect(errors).toContain('Amount must be a valid number');
+  });
+});
+
+=== BASE OUTPUT ===
+ts-jest[ts-jest-transformer] (WARN) Define `ts-jest` config under `globals` is deprecated. Please do
+transform: {
+    <transform_regex>: ['ts-jest', { /* ts-jest config goes here in Jest */ }],
+},
+See more at https://kulshekhar.github.io/ts-jest/docs/getting-started/presets#advanced
+(node:37149) Warning: `--localstorage-file` was provided without a valid path
+(Use `node --trace-warnings ...` to show where the warning was created)
+FAIL .jitcatch/tests/catching_test_1773861300770.test.ts
+  JiTCatch: validatePayment
+    ✕ should return an error if amount is not a number
+
+  ● JiTCatch: validatePayment › should return an error if amount is not a number
+
+    TypeError: (0 , processor_1.validatePayment) is not a function
+
+      11 |     };
+      12 |
+    > 13 |     const errors = validatePayment(request as any); // Casting to bypass TypeScript checks
+         |                                   ^
+      14 |     expect(errors).toContain('Amount must be a valid number');
+      15 |   });
+      16 | });
+
+      at Object.<anonymous> (.jitcatch/tests/catching_test_1773861300770.test.ts:13:35)
+
+Test Suites: 1 failed, 1 total
+Tests:       1 failed, 1 total
+Snapshots:   0 total
+Time:        0.723 s
+Ran all test suites matching /Users/vivek/Desktop/jitcatch/sample-repos/js-sdk-repo/.jitcatch/base/.jitcatch/tests/catching_test_1773861300770.test.ts.
+
+
+Base error: (0 , processor_1.validatePayment) is not a function
+
+=== PR OUTPUT ===
+(skipped — base failed pre-flight)

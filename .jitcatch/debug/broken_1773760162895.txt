@@ -1,0 +1,124 @@
+Function: formatAmount
+Hypothesis: should correctly format amount for currencies with zero decimals
+Classification: broken
+Base status: fail
+PR status: fail
+
+=== TEST CODE ===
+import { formatAmount } from './src/utils/currency';
+
+describe('JiTCatch: formatAmount', () => {
+  // Hypothesis: The function should correctly handle currencies with zero decimals.
+  it('should correctly format amount for currencies with zero decimals', () => {
+    const SUPPORTED_CURRENCIES = {
+      JPY: { symbol: '¥', decimals: 0 }
+    };
+    const result = formatAmount(123, 'JPY');
+    expect(result).toBe('¥123');
+  });
+
+  // Hypothesis: The function should correctly format amounts with varying decimal places.
+  it('should correctly format amount for currencies with non-standard decimal places', () => {
+    const SUPPORTED_CURRENCIES = {
+      KWD: { symbol: 'KD', decimals: 3 }
+    };
+    const result = formatAmount(123456, 'KWD');
+    expect(result).toBe('KD123.456');
+  });
+
+  // Hypothesis: The function should handle unsupported currencies by throwing an error.
+  it('should throw an error for unsupported currencies', () => {
+    expect(() => formatAmount(100, 'XYZ')).toThrow(Error);
+  });
+
+  // Hypothesis: The function should handle negative amounts correctly.
+  it('should correctly format negative amounts', () => {
+    const SUPPORTED_CURRENCIES = {
+      USD: { symbol: '$', decimals: 2 }
+    };
+    const result = formatAmount(-12345, 'USD');
+    expect(result).toBe('$-123.45');
+  });
+
+  // Hypothesis: The function should handle zero amount correctly.
+  it('should correctly format zero amount', () => {
+    const SUPPORTED_CURRENCIES = {
+      EUR: { symbol: '€', decimals: 2 }
+    };
+    const result = formatAmount(0, 'EUR');
+    expect(result).toBe('€0.00');
+  });
+});
+
+=== BASE OUTPUT ===
+(node:5967) Warning: `--localstorage-file` was provided without a valid path
+(Use `node --trace-warnings ...` to show where the warning was created)
+FAIL .jitcatch/tests/catching_test_1773760160653.test.ts
+  ● JiTCatch: formatAmount › should correctly format amount for currencies with non-standard decimal places
+
+    Unsupported currency: KWD
+
+      15 | export function formatAmount(amountInSmallestUnit: number, currency: string): string {
+      16 |   const config = SUPPORTED_CURRENCIES[currency.toUpperCase()];
+    > 17 |   if (!config) throw new Error(`Unsupported currency: ${currency}`);
+         |                      ^
+      18 |   if (config.decimals === 0) {
+      19 |     return `${config.symbol}${amountInSmallestUnit}`;
+      20 |   }
+
+      at formatAmount (src/utils/currency.ts:17:22)
+      at Object.<anonymous> (.jitcatch/tests/catching_test_1773760160653.test.ts:18:32)
+
+Test Suites: 1 failed, 1 total
+Tests:       1 failed, 4 passed, 5 total
+Snapshots:   0 total
+Time:        0.746 s
+Ran all test suites matching /Users/vivek/Desktop/jitcatch/sample-repos/js-sdk-repo/.jitcatch/base/.jitcatch/tests/catching_test_1773760160653.test.ts.
+
+
+Base error: (node:5967) Warning: `--localstorage-file` was provided without a valid path (Use `node --trace-warnings ...` to show where the warning was created) FAIL .jitcatch/tests/catching_test_1773760160653.te
+
+=== PR OUTPUT ===
+(node:5998) Warning: `--localstorage-file` was provided without a valid path
+(Use `node --trace-warnings ...` to show where the warning was created)
+FAIL .jitcatch/tests/catching_test_1773760161777.test.ts
+  ● JiTCatch: formatAmount › should correctly format amount for currencies with zero decimals
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "¥123"
+    Received: "¥1.23"
+
+       8 |     };
+       9 |     const result = formatAmount(123, 'JPY');
+    > 10 |     expect(result).toBe('¥123');
+         |                    ^
+      11 |   });
+      12 |
+      13 |   // Hypothesis: The function should correctly format amounts with varying decimal places.
+
+      at Object.<anonymous> (.jitcatch/tests/catching_test_1773760161777.test.ts:10:20)
+
+  ● JiTCatch: formatAmount › should correctly format amount for currencies with non-standard decimal places
+
+    Unsupported currency: KWD
+
+      14 | export function formatAmount(amountInSmallestUnit: number, currency: string): string {
+      15 |   const config = SUPPORTED_CURRENCIES[currency.toUpperCase()];
+    > 16 |   if (!config) throw new Error(`Unsupported currency: ${currency}`);
+         |                      ^
+      17 |   // Simplified — always divide by 100
+      18 |   const formatted = (amountInSmallestUnit / 100).toFixed(2);
+      19 |   return `${config.symbol}${formatted}`;
+
+      at formatAmount (src/utils/currency.ts:16:22)
+      at Object.<anonymous> (.jitcatch/tests/catching_test_1773760161777.test.ts:18:32)
+
+Test Suites: 1 failed, 1 total
+Tests:       2 failed, 3 passed, 5 total
+Snapshots:   0 total
+Time:        0.731 s
+Ran all test suites matching /Users/vivek/Desktop/jitcatch/sample-repos/js-sdk-repo/.jitcatch/tests/catching_test_1773760161777.test.ts.
+
+
+PR error: Expected: "¥123", Received: "¥1.23"

@@ -1,0 +1,148 @@
+Function: formatAmount
+Hypothesis: should throw an error for unsupported currency
+Classification: broken
+Base status: fail
+PR status: fail
+
+=== TEST CODE ===
+import { formatAmount } from './src/utils/currency';
+
+// Hypothesis: The function should handle unsupported currencies by throwing an error. 
+// If the behavior changes to not throw an error, this test will catch it.
+describe("JiTCatch: formatAmount", () => {
+  it("should throw an error for unsupported currency", () => {
+    expect(() => formatAmount(100, "XYZ")).toThrow(Error);
+  });
+});
+
+// Hypothesis: The function should correctly format amounts for currencies with zero decimals.
+// If the behavior changes to format incorrectly, this test will catch it.
+describe("JiTCatch: formatAmount", () => {
+  it("should correctly format amount for currency with zero decimals", () => {
+    const SUPPORTED_CURRENCIES = {
+      JPY: { symbol: "¥", decimals: 0 }
+    };
+    global.SUPPORTED_CURRENCIES = SUPPORTED_CURRENCIES;
+    expect(formatAmount(100, "JPY")).toBe("¥100");
+  });
+});
+
+// Hypothesis: The function should correctly format amounts for currencies with non-zero decimals.
+// If the behavior changes to format incorrectly, this test will catch it.
+describe("JiTCatch: formatAmount", () => {
+  it("should correctly format amount for currency with non-zero decimals", () => {
+    const SUPPORTED_CURRENCIES = {
+      USD: { symbol: "$", decimals: 2 }
+    };
+    global.SUPPORTED_CURRENCIES = SUPPORTED_CURRENCIES;
+    expect(formatAmount(12345, "USD")).toBe("$123.45");
+  });
+});
+
+// Hypothesis: The function should handle negative amounts correctly.
+// If the behavior changes to format incorrectly, this test will catch it.
+describe("JiTCatch: formatAmount", () => {
+  it("should correctly format negative amounts", () => {
+    const SUPPORTED_CURRENCIES = {
+      USD: { symbol: "$", decimals: 2 }
+    };
+    global.SUPPORTED_CURRENCIES = SUPPORTED_CURRENCIES;
+    expect(formatAmount(-12345, "USD")).toBe("-$123.45");
+  });
+});
+
+// Hypothesis: The function should handle large amounts correctly without losing precision.
+// If the behavior changes to lose precision, this test will catch it.
+describe("JiTCatch: formatAmount", () => {
+  it("should correctly format large amounts", () => {
+    const SUPPORTED_CURRENCIES = {
+      USD: { symbol: "$", decimals: 2 }
+    };
+    global.SUPPORTED_CURRENCIES = SUPPORTED_CURRENCIES;
+    expect(formatAmount(1234567890, "USD")).toBe("$12345678.90");
+  });
+});
+
+=== BASE OUTPUT ===
+ts-jest[ts-jest-transformer] (WARN) Define `ts-jest` config under `globals` is deprecated. Please do
+transform: {
+    <transform_regex>: ['ts-jest', { /* ts-jest config goes here in Jest */ }],
+},
+See more at https://kulshekhar.github.io/ts-jest/docs/getting-started/presets#advanced
+(node:30240) Warning: `--localstorage-file` was provided without a valid path
+(Use `node --trace-warnings ...` to show where the warning was created)
+FAIL .jitcatch/tests/catching_test_1773843527415.test.ts
+  JiTCatch: formatAmount
+    ✓ should throw an error for unsupported currency (4 ms)
+    ✓ should correctly format amount for currency with zero decimals
+    ✓ should correctly format amount for currency with non-zero decimals
+    ✕ should correctly format negative amounts (1 ms)
+    ✓ should correctly format large amounts
+
+  ● JiTCatch: formatAmount › should correctly format negative amounts
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "-$123.45"
+    Received: "$-123.45"
+
+      41 |     };
+      42 |     global.SUPPORTED_CURRENCIES = SUPPORTED_CURRENCIES;
+    > 43 |     expect(formatAmount(-12345, "USD")).toBe("-$123.45");
+         |                                         ^
+      44 |   });
+      45 | });
+      46 |
+
+      at Object.<anonymous> (.jitcatch/tests/catching_test_1773843527415.test.ts:43:41)
+
+Test Suites: 1 failed, 1 total
+Tests:       1 failed, 4 passed, 5 total
+Snapshots:   0 total
+Time:        0.739 s
+Ran all test suites matching /Users/vivek/Desktop/jitcatch/sample-repos/js-sdk-repo/.jitcatch/base/.jitcatch/tests/catching_test_1773843527415.test.ts.
+
+
+Base error: Expected: "-$123.45", Received: "$-123.45"
+
+=== PR OUTPUT ===
+ts-jest[ts-jest-transformer] (WARN) Define `ts-jest` config under `globals` is deprecated. Please do
+transform: {
+    <transform_regex>: ['ts-jest', { /* ts-jest config goes here in Jest */ }],
+},
+See more at https://kulshekhar.github.io/ts-jest/docs/getting-started/presets#advanced
+(node:30271) Warning: `--localstorage-file` was provided without a valid path
+(Use `node --trace-warnings ...` to show where the warning was created)
+FAIL .jitcatch/tests/catching_test_1773843528441.test.ts
+  JiTCatch: formatAmount
+    ✓ should throw an error for unsupported currency (4 ms)
+    ✓ should correctly format amount for currency with zero decimals
+    ✓ should correctly format amount for currency with non-zero decimals
+    ✕ should correctly format negative amounts (2 ms)
+    ✓ should correctly format large amounts
+
+  ● JiTCatch: formatAmount › should correctly format negative amounts
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "-$123.45"
+    Received: "$-123.45"
+
+      41 |     };
+      42 |     global.SUPPORTED_CURRENCIES = SUPPORTED_CURRENCIES;
+    > 43 |     expect(formatAmount(-12345, "USD")).toBe("-$123.45");
+         |                                         ^
+      44 |   });
+      45 | });
+      46 |
+
+      at Object.<anonymous> (.jitcatch/tests/catching_test_1773843528441.test.ts:43:41)
+
+Test Suites: 1 failed, 1 total
+Tests:       1 failed, 4 passed, 5 total
+Snapshots:   0 total
+Time:        0.72 s
+Ran all test suites matching /Users/vivek/Desktop/jitcatch/sample-repos/js-sdk-repo/.jitcatch/tests/catching_test_1773843528441.test.ts.
+
+
+PR error: Expected: "-$123.45", Received: "$-123.45"

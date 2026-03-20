@@ -1,0 +1,43 @@
+{
+  "id": "run_1773754023400",
+  "timestamp": "2026-03-17T13:27:03.400Z",
+  "summary": {
+    "totalCandidates": 5,
+    "totalCatches": 2,
+    "totalSurfaced": 1,
+    "totalSuppressed": 0,
+    "executionTimeMs": 12345
+  },
+  "catches": [
+    {
+      "id": "catch-1",
+      "function": "PaymentProcessor.validatePayment",
+      "hypothesis": "Null check removed from payment validation",
+      "confidence": 0.85,
+      "verdict": "surface",
+      "explanation": "Null check was removed from validatePayment",
+      "rubFakePassed": true,
+      "rubFakeFlags": [],
+      "llmScore": 0.9
+    },
+    {
+      "id": "catch-2",
+      "function": "LRUCache.get",
+      "hypothesis": "TTL expiry logic changed",
+      "confidence": 0.45,
+      "verdict": "borderline",
+      "explanation": "TTL expiry behavior may have changed",
+      "rubFakePassed": false,
+      "rubFakeFlags": [
+        "async_timing"
+      ],
+      "llmScore": 0.4
+    }
+  ],
+  "stats": {
+    "strongCatches": 1,
+    "weakCatches": 1,
+    "noCatch": 0,
+    "broken": 0
+  }
+}

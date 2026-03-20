@@ -1,0 +1,92 @@
+Function: PaymentProcessor.calculateFee
+Hypothesis: should return zero fee and net amount equal to zero when amount is zero
+Classification: broken
+Base status: fail
+PR status: fail
+
+=== TEST CODE ===
+import PaymentProcessor from './src/payments/processor';
+
+describe("JiTCatch: calculateFee", () => {
+  let processor;
+
+  beforeEach(() => {
+    processor = new PaymentProcessor();
+    processor.feeSchedule = { percentageFee: 0.05, fixedFee: 2 };
+  });
+
+  // Hypothesis: The function should handle zero amount correctly.
+  test("should return zero fee and net amount equal to zero when amount is zero", () => {
+    const result = processor.calculateFee(0);
+    expect(result).toEqual({ fee: 0, net: 0 });
+  });
+
+  // Hypothesis: The function should correctly calculate fee and net for negative amounts.
+  test("should correctly calculate fee and net for negative amounts", () => {
+    const result = processor.calculateFee(-100);
+    expect(result).toEqual({ fee: -7, net: -93 });
+  });
+
+  // Hypothesis: The function should handle very large amounts without overflow.
+  test("should correctly calculate fee and net for very large amounts", () => {
+    const largeAmount = Number.MAX_SAFE_INTEGER;
+    const result = processor.calculateFee(largeAmount);
+    const expectedFee = Math.round(largeAmount * 0.05 + 2);
+    const expectedNet = largeAmount - expectedFee;
+    expect(result).toEqual({ fee: expectedFee, net: expectedNet });
+  });
+
+  // Hypothesis: The function should throw an error if amount is not a number.
+  test("should throw an error if amount is not a number", () => {
+    expect(() => processor.calculateFee("not-a-number")).toThrow();
+  });
+
+  // Hypothesis: The function should handle null or undefined feeSchedule gracefully.
+  test("should throw an error if feeSchedule is null or undefined", () => {
+    processor.feeSchedule = null;
+    expect(() => processor.calculateFee(100)).toThrow();
+
+    processor.feeSchedule = undefined;
+    expect(() => processor.calculateFee(100)).toThrow();
+  });
+});
+
+=== BASE OUTPUT ===
+FAIL .jitcatch/tests/catching_test_1773759550598.test.ts
+  ● Test suite failed to run
+
+    [96m.jitcatch/tests/catching_test_1773759550598.test.ts[0m:[93m1[0m:[93m8[0m - [91merror[0m[90m TS2613: [0mModule '"/Users/vivek/Desktop/jitcatch/sample-repos/js-sdk-repo/.jitcatch/base/src/payments/processor"' has no default export. Did you mean to use 'import { PaymentProcessor } from "/Users/vivek/Desktop/jitcatch/sample-repos/js-sdk-repo/.jitcatch/base/src/payments/processor"' instead?
+
+    [7m1[0m import PaymentProcessor from '../../src/payments/processor';
+    [7m [0m [91m       ~~~~~~~~~~~~~~~~[0m
+
+Test Suites: 1 failed, 1 total
+Tests:       0 total
+Snapshots:   0 total
+Time:        0.721 s
+Ran all test suites matching /Users/vivek/Desktop/jitcatch/sample-repos/js-sdk-repo/.jitcatch/base/.jitcatch/tests/catching_test_1773759550598.test.ts.
+(node:5302) Warning: `--localstorage-file` was provided without a valid path
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+Base error: FAIL .jitcatch/tests/catching_test_1773759550598.test.ts   ● Test suite failed to run     [96m.jitcatch/tests/catching_test_1773759550598.test.ts[0m:[93m1[0m:[93m8[0m - [91merror[0m[90m TS261
+
+=== PR OUTPUT ===
+FAIL .jitcatch/tests/catching_test_1773759551709.test.ts
+  ● Test suite failed to run
+
+    [96m.jitcatch/tests/catching_test_1773759551709.test.ts[0m:[93m1[0m:[93m8[0m - [91merror[0m[90m TS2613: [0mModule '"/Users/vivek/Desktop/jitcatch/sample-repos/js-sdk-repo/src/payments/processor"' has no default export. Did you mean to use 'import { PaymentProcessor } from "/Users/vivek/Desktop/jitcatch/sample-repos/js-sdk-repo/src/payments/processor"' instead?
+
+    [7m1[0m import PaymentProcessor from '../../src/payments/processor';
+    [7m [0m [91m       ~~~~~~~~~~~~~~~~[0m
+
+Test Suites: 1 failed, 1 total
+Tests:       0 total
+Snapshots:   0 total
+Time:        0.717 s
+Ran all test suites matching /Users/vivek/Desktop/jitcatch/sample-repos/js-sdk-repo/.jitcatch/tests/catching_test_1773759551709.test.ts.
+(node:5333) Warning: `--localstorage-file` was provided without a valid path
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+PR error: FAIL .jitcatch/tests/catching_test_1773759551709.test.ts   ● Test suite failed to run     [96m.jitcatch/tests/catching_test_1773759551709.test.ts[0m:[93m1[0m:[93m8[0m - [91merror[0m[90m TS261

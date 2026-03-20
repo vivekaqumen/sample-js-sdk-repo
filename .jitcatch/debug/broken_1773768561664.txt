@@ -1,0 +1,99 @@
+Function: formatAmount
+Hypothesis: should throw an error when currency is null
+Classification: broken
+Base status: fail
+PR status: fail
+
+=== TEST CODE ===
+import { formatAmount } from './src/utils/currency';
+
+describe('JiTCatch: formatAmount', () => {
+  // Hypothesis: The function should handle null or undefined currency gracefully by throwing an error.
+  test('should throw an error when currency is null', () => {
+    expect(() => formatAmount(1000, null)).toThrow(Error);
+  });
+
+  // Hypothesis: The function should handle null or undefined amountInSmallestUnit gracefully by throwing an error.
+  test('should throw an error when amountInSmallestUnit is null', () => {
+    expect(() => formatAmount(null, 'USD')).toThrow(Error);
+  });
+
+  // Hypothesis: The function should handle unsupported currencies by throwing an error.
+  test('should throw an error for unsupported currency', () => {
+    expect(() => formatAmount(1000, 'XYZ')).toThrow(Error);
+  });
+
+  // Hypothesis: The function should correctly format amounts for currencies with zero decimals.
+  test('should format amount correctly for currency with zero decimals', () => {
+    const result = formatAmount(1000, 'JPY'); // Assuming JPY has zero decimals
+    expect(result).toBe('¥1000');
+  });
+
+  // Hypothesis: The function should correctly format amounts for currencies with non-zero decimals.
+  test('should format amount correctly for currency with non-zero decimals', () => {
+    const result = formatAmount(123456, 'USD'); // Assuming USD has two decimals
+    expect(result).toBe('$1234.56');
+  });
+});
+
+=== BASE OUTPUT ===
+(node:9981) Warning: `--localstorage-file` was provided without a valid path
+(Use `node --trace-warnings ...` to show where the warning was created)
+FAIL .jitcatch/tests/catching_test_1773768559364.test.ts
+  ● JiTCatch: formatAmount › should throw an error when amountInSmallestUnit is null
+
+    expect(received).toThrow(expected)
+
+    Expected constructor: Error
+
+    Received function did not throw
+
+       9 |   // Hypothesis: The function should handle null or undefined amountInSmallestUnit gracefully by throwing an error.
+      10 |   test('should throw an error when amountInSmallestUnit is null', () => {
+    > 11 |     expect(() => formatAmount(null, 'USD')).toThrow(Error);
+         |                                             ^
+      12 |   });
+      13 |
+      14 |   // Hypothesis: The function should handle unsupported currencies by throwing an error.
+
+      at Object.<anonymous> (.jitcatch/tests/catching_test_1773768559364.test.ts:11:45)
+
+Test Suites: 1 failed, 1 total
+Tests:       1 failed, 4 passed, 5 total
+Snapshots:   0 total
+Time:        0.747 s
+Ran all test suites matching /Users/vivek/Desktop/jitcatch/sample-repos/js-sdk-repo/.jitcatch/base/.jitcatch/tests/catching_test_1773768559364.test.ts.
+
+
+Base error: Expected: constructor: Error, Received: function did not throw
+
+=== PR OUTPUT ===
+(node:10013) Warning: `--localstorage-file` was provided without a valid path
+(Use `node --trace-warnings ...` to show where the warning was created)
+FAIL .jitcatch/tests/catching_test_1773768560532.test.ts
+  ● JiTCatch: formatAmount › should throw an error when amountInSmallestUnit is null
+
+    expect(received).toThrow(expected)
+
+    Expected constructor: Error
+
+    Received function did not throw
+
+       9 |   // Hypothesis: The function should handle null or undefined amountInSmallestUnit gracefully by throwing an error.
+      10 |   test('should throw an error when amountInSmallestUnit is null', () => {
+    > 11 |     expect(() => formatAmount(null, 'USD')).toThrow(Error);
+         |                                             ^
+      12 |   });
+      13 |
+      14 |   // Hypothesis: The function should handle unsupported currencies by throwing an error.
+
+      at Object.<anonymous> (.jitcatch/tests/catching_test_1773768560532.test.ts:11:45)
+
+Test Suites: 1 failed, 1 total
+Tests:       1 failed, 4 passed, 5 total
+Snapshots:   0 total
+Time:        0.742 s
+Ran all test suites matching /Users/vivek/Desktop/jitcatch/sample-repos/js-sdk-repo/.jitcatch/tests/catching_test_1773768560532.test.ts.
+
+
+PR error: Expected: constructor: Error, Received: function did not throw

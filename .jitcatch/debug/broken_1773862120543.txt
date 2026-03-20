@@ -1,0 +1,58 @@
+Function: convertCurrency
+Hypothesis: should throw an error if the exchange rate is zero
+Classification: broken
+Failure kind: infra_error
+Base status: fail
+PR status: pass
+
+=== TEST CODE ===
+import { convertCurrency } from './src/utils/currency';
+
+// Hypothesis: Catches incorrect handling of exchange rate allowing zero rate
+describe("JiTCatch: convertCurrency", () => {
+  it("should throw an error if the exchange rate is zero", () => {
+    const amount = 100;
+    const fromCurrency = "USD";
+    const toCurrency = "EUR";
+    const rate = 0;
+
+    expect(() => convertCurrency(amount, fromCurrency, toCurrency, rate)).toThrowError();
+  });
+});
+
+=== BASE OUTPUT ===
+ts-jest[ts-jest-transformer] (WARN) Define `ts-jest` config under `globals` is deprecated. Please do
+transform: {
+    <transform_regex>: ['ts-jest', { /* ts-jest config goes here in Jest */ }],
+},
+See more at https://kulshekhar.github.io/ts-jest/docs/getting-started/presets#advanced
+(node:38709) Warning: `--localstorage-file` was provided without a valid path
+(Use `node --trace-warnings ...` to show where the warning was created)
+FAIL .jitcatch/tests/catching_test_1773862119509.test.ts
+  JiTCatch: convertCurrency
+    ✕ should throw an error if the exchange rate is zero
+
+  ● JiTCatch: convertCurrency › should throw an error if the exchange rate is zero
+
+    TypeError: expect(...).toThrowError is not a function
+
+       9 |     const rate = 0;
+      10 |
+    > 11 |     expect(() => convertCurrency(amount, fromCurrency, toCurrency, rate)).toThrowError();
+         |                                                                           ^
+      12 |   });
+      13 | });
+
+      at Object.<anonymous> (.jitcatch/tests/catching_test_1773862119509.test.ts:11:75)
+
+Test Suites: 1 failed, 1 total
+Tests:       1 failed, 1 total
+Snapshots:   0 total
+Time:        0.729 s
+Ran all test suites matching /Users/vivek/Desktop/jitcatch/sample-repos/js-sdk-repo/.jitcatch/base/.jitcatch/tests/catching_test_1773862119509.test.ts.
+
+
+Base error: expect(...).toThrowError is not a function
+
+=== PR OUTPUT ===
+(skipped — base failed pre-flight)

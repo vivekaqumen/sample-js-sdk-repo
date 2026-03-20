@@ -1,0 +1,126 @@
+Function: PaymentProcessor.calculateFee
+Hypothesis: should correctly calculate fee when amount is zero
+Classification: broken
+Base status: fail
+PR status: fail
+
+=== TEST CODE ===
+import { PaymentProcessor } from './src/payments/processor';
+
+describe('JiTCatch: PaymentProcessor.calculateFee', () => {
+  let paymentProcessor: PaymentProcessor;
+
+  beforeEach(() => {
+    paymentProcessor = new PaymentProcessor();
+    paymentProcessor.feeSchedule = { percentageFee: 0.05, fixedFee: 2 };
+  });
+
+  // Hypothesis: The function should handle zero amount correctly, returning the fixed fee as the total fee.
+  it('should correctly calculate fee when amount is zero', () => {
+    const result = paymentProcessor.calculateFee(0);
+    expect(result.fee).toBe(2); // fixedFee
+    expect(result.net).toBe(-2); // amount - fixedFee
+  });
+
+  // Hypothesis: The function should handle very small amounts correctly, ensuring no negative net values.
+  it('should not produce negative net for very small amounts', () => {
+    const result = paymentProcessor.calculateFee(0.01);
+    expect(result.net).toBeGreaterThanOrEqual(0);
+  });
+
+  // Hypothesis: The function should round the fee correctly and consistently.
+  it('should round the fee correctly', () => {
+    const result = paymentProcessor.calculateFee(100.49);
+    const expectedFee = Math.round(100.49 * 0.05 + 2);
+    expect(result.fee).toBe(expectedFee);
+    expect(result.net).toBeCloseTo(100.49 - expectedFee, 2);
+  });
+
+  // Hypothesis: The function should not throw errors for large amounts and should calculate fees correctly.
+  it('should handle large amounts without error', () => {
+    const largeAmount = 1e9;
+    expect(() => paymentProcessor.calculateFee(largeAmount)).not.toThrow();
+    const result = paymentProcessor.calculateFee(largeAmount);
+    const expectedFee = Math.round(largeAmount * 0.05 + 2);
+    expect(result.fee).toBe(expectedFee);
+    expect(result.net).toBeCloseTo(largeAmount - expectedFee, 2);
+  });
+
+  // Hypothesis: The function should handle negative amounts gracefully, potentially returning a negative net.
+  it('should handle negative amounts correctly', () => {
+    const result = paymentProcessor.calculateFee(-100);
+    const expectedFee = Math.round(-100 * 0.05 + 2);
+    expect(result.fee).toBe(expectedFee);
+    expect(result.net).toBeCloseTo(-100 - expectedFee, 2);
+  });
+});
+
+=== BASE OUTPUT ===
+ts-jest[ts-jest-transformer] (WARN) Define `ts-jest` config under `globals` is deprecated. Please do
+transform: {
+    <transform_regex>: ['ts-jest', { /* ts-jest config goes here in Jest */ }],
+},
+See more at https://kulshekhar.github.io/ts-jest/docs/getting-started/presets#advanced
+(node:31136) Warning: `--localstorage-file` was provided without a valid path
+(Use `node --trace-warnings ...` to show where the warning was created)
+FAIL .jitcatch/tests/catching_test_1773844430980.test.ts
+  ● JiTCatch: PaymentProcessor.calculateFee › should not produce negative net for very small amounts
+
+    expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 0
+    Received:    -1.99
+
+      19 |   it('should not produce negative net for very small amounts', () => {
+      20 |     const result = paymentProcessor.calculateFee(0.01);
+    > 21 |     expect(result.net).toBeGreaterThanOrEqual(0);
+         |                        ^
+      22 |   });
+      23 |
+      24 |   // Hypothesis: The function should round the fee correctly and consistently.
+
+      at Object.<anonymous> (.jitcatch/tests/catching_test_1773844430980.test.ts:21:24)
+
+Test Suites: 1 failed, 1 total
+Tests:       1 failed, 4 passed, 5 total
+Snapshots:   0 total
+Time:        0.775 s
+Ran all test suites matching /Users/vivek/Desktop/jitcatch/sample-repos/js-sdk-repo/.jitcatch/base/.jitcatch/tests/catching_test_1773844430980.test.ts.
+
+
+Base error: Expected: >= 0, Received: -1.99
+
+=== PR OUTPUT ===
+ts-jest[ts-jest-transformer] (WARN) Define `ts-jest` config under `globals` is deprecated. Please do
+transform: {
+    <transform_regex>: ['ts-jest', { /* ts-jest config goes here in Jest */ }],
+},
+See more at https://kulshekhar.github.io/ts-jest/docs/getting-started/presets#advanced
+(node:31167) Warning: `--localstorage-file` was provided without a valid path
+(Use `node --trace-warnings ...` to show where the warning was created)
+FAIL .jitcatch/tests/catching_test_1773844432169.test.ts
+  ● JiTCatch: PaymentProcessor.calculateFee › should not produce negative net for very small amounts
+
+    expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 0
+    Received:    -1.99
+
+      19 |   it('should not produce negative net for very small amounts', () => {
+      20 |     const result = paymentProcessor.calculateFee(0.01);
+    > 21 |     expect(result.net).toBeGreaterThanOrEqual(0);
+         |                        ^
+      22 |   });
+      23 |
+      24 |   // Hypothesis: The function should round the fee correctly and consistently.
+
+      at Object.<anonymous> (.jitcatch/tests/catching_test_1773844432169.test.ts:21:24)
+
+Test Suites: 1 failed, 1 total
+Tests:       1 failed, 4 passed, 5 total
+Snapshots:   0 total
+Time:        0.767 s
+Ran all test suites matching /Users/vivek/Desktop/jitcatch/sample-repos/js-sdk-repo/.jitcatch/tests/catching_test_1773844432169.test.ts.
+
+
+PR error: Expected: >= 0, Received: -1.99

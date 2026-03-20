@@ -1,0 +1,63 @@
+Function: PaymentProcessor.calculateFee
+Hypothesis: should return an object with keys 
+Classification: broken
+Failure kind: infra_error
+Base status: fail
+PR status: pass
+
+=== TEST CODE ===
+import { calculateFee } from './src/payments/processor';
+
+describe("JiTCatch: calculateFee", () => {
+  // Hypothesis: Catches changing the return object structure
+  it("should return an object with keys 'fee' and 'net'", () => {
+    const processor = new PaymentProcessor();
+    const result = processor.calculateFee(100);
+
+    // Check if the result has the correct keys
+    expect(result).toHaveProperty('fee');
+    expect(result).toHaveProperty('net');
+
+    // Check if the values are numbers
+    expect(typeof result.fee).toBe('number');
+    expect(typeof result.net).toBe('number');
+  });
+});
+
+=== BASE OUTPUT ===
+ts-jest[ts-jest-transformer] (WARN) Define `ts-jest` config under `globals` is deprecated. Please do
+transform: {
+    <transform_regex>: ['ts-jest', { /* ts-jest config goes here in Jest */ }],
+},
+See more at https://kulshekhar.github.io/ts-jest/docs/getting-started/presets#advanced
+(node:38336) Warning: `--localstorage-file` was provided without a valid path
+(Use `node --trace-warnings ...` to show where the warning was created)
+FAIL .jitcatch/tests/catching_test_1773862107180.test.ts
+  JiTCatch: calculateFee
+    ✕ should return an object with keys 'fee' and 'net'
+
+  ● JiTCatch: calculateFee › should return an object with keys 'fee' and 'net'
+
+    ReferenceError: PaymentProcessor is not defined
+
+      4 |   // Hypothesis: Catches changing the return object structure
+      5 |   it("should return an object with keys 'fee' and 'net'", () => {
+    > 6 |     const processor = new PaymentProcessor();
+        |                       ^
+      7 |     const result = processor.calculateFee(100);
+      8 |
+      9 |     // Check if the result has the correct keys
+
+      at Object.<anonymous> (.jitcatch/tests/catching_test_1773862107180.test.ts:6:23)
+
+Test Suites: 1 failed, 1 total
+Tests:       1 failed, 1 total
+Snapshots:   0 total
+Time:        0.727 s
+Ran all test suites matching /Users/vivek/Desktop/jitcatch/sample-repos/js-sdk-repo/.jitcatch/base/.jitcatch/tests/catching_test_1773862107180.test.ts.
+
+
+Base error: PaymentProcessor is not defined
+
+=== PR OUTPUT ===
+(skipped — base failed pre-flight)

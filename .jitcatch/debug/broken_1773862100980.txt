@@ -1,0 +1,89 @@
+Function: PaymentProcessor.validatePayment
+Hypothesis: should return an error if currency is null
+Classification: broken
+Failure kind: infra_error
+Base status: fail
+PR status: pass
+
+=== TEST CODE ===
+import { validatePayment } from './src/payments/processor';
+
+describe("JiTCatch: validatePayment", () => {
+  // Hypothesis: Catches removal of check for currency being null or undefined
+  it("should return an error if currency is null", () => {
+    const request = {
+      amount: 100,
+      currency: null, // Mistake target: currency is null
+      merchantId: 'merchant123',
+      customerId: 'customer456'
+    };
+
+    const errors = validatePayment(request as any);
+    expect(errors).toContain('Valid 3-letter currency code required');
+  });
+
+  it("should return an error if currency is undefined", () => {
+    const request = {
+      amount: 100,
+      currency: undefined, // Mistake target: currency is undefined
+      merchantId: 'merchant123',
+      customerId: 'customer456'
+    };
+
+    const errors = validatePayment(request as any);
+    expect(errors).toContain('Valid 3-letter currency code required');
+  });
+});
+
+=== BASE OUTPUT ===
+ts-jest[ts-jest-transformer] (WARN) Define `ts-jest` config under `globals` is deprecated. Please do
+transform: {
+    <transform_regex>: ['ts-jest', { /* ts-jest config goes here in Jest */ }],
+},
+See more at https://kulshekhar.github.io/ts-jest/docs/getting-started/presets#advanced
+(node:38118) Warning: `--localstorage-file` was provided without a valid path
+(Use `node --trace-warnings ...` to show where the warning was created)
+FAIL .jitcatch/tests/catching_test_1773862099752.test.ts
+  JiTCatch: validatePayment
+    ✕ should return an error if currency is null (1 ms)
+    ✕ should return an error if currency is undefined
+
+  ● JiTCatch: validatePayment › should return an error if currency is null
+
+    TypeError: (0 , processor_1.validatePayment) is not a function
+
+      11 |     };
+      12 |
+    > 13 |     const errors = validatePayment(request as any);
+         |                                   ^
+      14 |     expect(errors).toContain('Valid 3-letter currency code required');
+      15 |   });
+      16 |
+
+      at Object.<anonymous> (.jitcatch/tests/catching_test_1773862099752.test.ts:13:35)
+
+  ● JiTCatch: validatePayment › should return an error if currency is undefined
+
+    TypeError: (0 , processor_1.validatePayment) is not a function
+
+      23 |     };
+      24 |
+    > 25 |     const errors = validatePayment(request as any);
+         |                                   ^
+      26 |     expect(errors).toContain('Valid 3-letter currency code required');
+      27 |   });
+      28 | });
+
+      at Object.<anonymous> (.jitcatch/tests/catching_test_1773862099752.test.ts:25:35)
+
+Test Suites: 1 failed, 1 total
+Tests:       2 failed, 2 total
+Snapshots:   0 total
+Time:        0.809 s
+Ran all test suites matching /Users/vivek/Desktop/jitcatch/sample-repos/js-sdk-repo/.jitcatch/base/.jitcatch/tests/catching_test_1773862099752.test.ts.
+
+
+Base error: (0 , processor_1.validatePayment) is not a function
+
+=== PR OUTPUT ===
+(skipped — base failed pre-flight)

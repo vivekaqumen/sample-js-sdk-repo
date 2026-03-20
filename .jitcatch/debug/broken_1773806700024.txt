@@ -1,0 +1,139 @@
+Function: formatAmount
+Hypothesis: should throw an error when currency is null
+Classification: broken
+Base status: fail
+PR status: fail
+
+=== TEST CODE ===
+import { formatAmount } from './src/utils/currency';
+
+describe('JiTCatch: formatAmount', () => {
+  // Hypothesis: The function should handle null or undefined currency gracefully by throwing an error.
+  it('should throw an error when currency is null', () => {
+    expect(() => formatAmount(1000, null)).toThrow(Error);
+  });
+
+  // Hypothesis: The function should handle unsupported currencies by throwing an error.
+  it('should throw an error for unsupported currency', () => {
+    expect(() => formatAmount(1000, 'XYZ')).toThrow(Error);
+  });
+
+  // Hypothesis: The function should correctly format amounts with zero decimals.
+  it('should correctly format amount with zero decimals', () => {
+    const SUPPORTED_CURRENCIES = {
+      USD: { symbol: '$', decimals: 0 }
+    };
+    global.SUPPORTED_CURRENCIES = SUPPORTED_CURRENCIES;
+    expect(formatAmount(1000, 'USD')).toBe('$1000');
+  });
+
+  // Hypothesis: The function should handle negative amounts correctly.
+  it('should correctly format negative amounts', () => {
+    const SUPPORTED_CURRENCIES = {
+      USD: { symbol: '$', decimals: 2 }
+    };
+    global.SUPPORTED_CURRENCIES = SUPPORTED_CURRENCIES;
+    expect(formatAmount(-12345, 'USD')).toBe('$-123.45');
+  });
+
+  // Hypothesis: The function should handle large numbers without precision loss.
+  it('should format large numbers correctly', () => {
+    const SUPPORTED_CURRENCIES = {
+      USD: { symbol: '$', decimals: 2 }
+    };
+    global.SUPPORTED_CURRENCIES = SUPPORTED_CURRENCIES;
+    expect(formatAmount(123456789, 'USD')).toBe('$1,234,567.89');
+  });
+});
+
+=== BASE OUTPUT ===
+(node:20109) Warning: `--localstorage-file` was provided without a valid path
+(Use `node --trace-warnings ...` to show where the warning was created)
+FAIL .jitcatch/tests/catching_test_1773806697778.test.ts
+  ● JiTCatch: formatAmount › should correctly format amount with zero decimals
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "$1000"
+    Received: "$10.00"
+
+      18 |     };
+      19 |     global.SUPPORTED_CURRENCIES = SUPPORTED_CURRENCIES;
+    > 20 |     expect(formatAmount(1000, 'USD')).toBe('$1000');
+         |                                       ^
+      21 |   });
+      22 |
+      23 |   // Hypothesis: The function should handle negative amounts correctly.
+
+      at Object.<anonymous> (.jitcatch/tests/catching_test_1773806697778.test.ts:20:39)
+
+  ● JiTCatch: formatAmount › should format large numbers correctly
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "$1,234,567.89"
+    Received: "$1234567.89"
+
+      36 |     };
+      37 |     global.SUPPORTED_CURRENCIES = SUPPORTED_CURRENCIES;
+    > 38 |     expect(formatAmount(123456789, 'USD')).toBe('$1,234,567.89');
+         |                                            ^
+      39 |   });
+      40 | });
+
+      at Object.<anonymous> (.jitcatch/tests/catching_test_1773806697778.test.ts:38:44)
+
+Test Suites: 1 failed, 1 total
+Tests:       2 failed, 3 passed, 5 total
+Snapshots:   0 total
+Time:        0.75 s
+Ran all test suites matching /Users/vivek/Desktop/jitcatch/sample-repos/js-sdk-repo/.jitcatch/base/.jitcatch/tests/catching_test_1773806697778.test.ts.
+
+
+Base error: Expected: "$1000", Received: "$10.00"
+
+=== PR OUTPUT ===
+(node:20140) Warning: `--localstorage-file` was provided without a valid path
+(Use `node --trace-warnings ...` to show where the warning was created)
+FAIL .jitcatch/tests/catching_test_1773806698916.test.ts
+  ● JiTCatch: formatAmount › should correctly format amount with zero decimals
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "$1000"
+    Received: "$10.00"
+
+      18 |     };
+      19 |     global.SUPPORTED_CURRENCIES = SUPPORTED_CURRENCIES;
+    > 20 |     expect(formatAmount(1000, 'USD')).toBe('$1000');
+         |                                       ^
+      21 |   });
+      22 |
+      23 |   // Hypothesis: The function should handle negative amounts correctly.
+
+      at Object.<anonymous> (.jitcatch/tests/catching_test_1773806698916.test.ts:20:39)
+
+  ● JiTCatch: formatAmount › should format large numbers correctly
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "$1,234,567.89"
+    Received: "$1234567.89"
+
+      36 |     };
+      37 |     global.SUPPORTED_CURRENCIES = SUPPORTED_CURRENCIES;
+    > 38 |     expect(formatAmount(123456789, 'USD')).toBe('$1,234,567.89');
+         |                                            ^
+      39 |   });
+      40 | });
+
+      at Object.<anonymous> (.jitcatch/tests/catching_test_1773806698916.test.ts:38:44)
+
+Test Suites: 1 failed, 1 total
+Tests:       2 failed, 3 passed, 5 total
+Snapshots:   0 total
+Time:        0.733 s
+Ran all test suites matching /Users/vivek/Desktop/jitcatch/sample-repos/js-sdk-repo/.jitcatch/tests/catching_test_1773806698916.test.ts.
+
+
+PR error: Expected: "$1000", Received: "$10.00"

@@ -1,0 +1,117 @@
+Function: formatAmount
+Hypothesis: should throw an error for unsupported currencies
+Classification: broken
+Base status: fail
+PR status: fail
+
+=== TEST CODE ===
+import { formatAmount } from './src/utils/currency';
+
+describe("JiTCatch: formatAmount", () => {
+  // Hypothesis: The function should throw an error for unsupported currencies.
+  it("should throw an error for unsupported currencies", () => {
+    expect(() => formatAmount(100, "XYZ")).toThrow(Error);
+  });
+
+  // Hypothesis: The function should handle zero decimals correctly.
+  it("should correctly format amount when decimals are zero", () => {
+    const SUPPORTED_CURRENCIES = {
+      USD: { symbol: '$', decimals: 0 }
+    };
+    expect(formatAmount(100, "USD")).toBe("$100");
+  });
+
+  // Hypothesis: The function should correctly format amounts with decimals.
+  it("should correctly format amount with decimals", () => {
+    const SUPPORTED_CURRENCIES = {
+      EUR: { symbol: '€', decimals: 2 }
+    };
+    expect(formatAmount(12345, "EUR")).toBe("€123.45");
+  });
+
+  // Hypothesis: The function should handle large numbers without precision loss.
+  it("should correctly format large numbers", () => {
+    const SUPPORTED_CURRENCIES = {
+      JPY: { symbol: '¥', decimals: 0 }
+    };
+    expect(formatAmount(1000000000, "JPY")).toBe("¥1000000000");
+  });
+
+  // Hypothesis: The function should handle negative amounts correctly.
+  it("should correctly format negative amounts", () => {
+    const SUPPORTED_CURRENCIES = {
+      GBP: { symbol: '£', decimals: 2 }
+    };
+    expect(formatAmount(-12345, "GBP")).toBe("£-123.45");
+  });
+});
+
+=== BASE OUTPUT ===
+ts-jest[ts-jest-transformer] (WARN) Define `ts-jest` config under `globals` is deprecated. Please do
+transform: {
+    <transform_regex>: ['ts-jest', { /* ts-jest config goes here in Jest */ }],
+},
+See more at https://kulshekhar.github.io/ts-jest/docs/getting-started/presets#advanced
+(node:29539) Warning: `--localstorage-file` was provided without a valid path
+(Use `node --trace-warnings ...` to show where the warning was created)
+FAIL .jitcatch/tests/catching_test_1773843229526.test.ts
+  ● JiTCatch: formatAmount › should correctly format amount when decimals are zero
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "$100"
+    Received: "$1.00"
+
+      12 |       USD: { symbol: '$', decimals: 0 }
+      13 |     };
+    > 14 |     expect(formatAmount(100, "USD")).toBe("$100");
+         |                                      ^
+      15 |   });
+      16 |
+      17 |   // Hypothesis: The function should correctly format amounts with decimals.
+
+      at Object.<anonymous> (.jitcatch/tests/catching_test_1773843229526.test.ts:14:38)
+
+Test Suites: 1 failed, 1 total
+Tests:       1 failed, 4 passed, 5 total
+Snapshots:   0 total
+Time:        0.838 s
+Ran all test suites matching /Users/vivek/Desktop/jitcatch/sample-repos/js-sdk-repo/.jitcatch/base/.jitcatch/tests/catching_test_1773843229526.test.ts.
+
+
+Base error: Expected: "$100", Received: "$1.00"
+
+=== PR OUTPUT ===
+ts-jest[ts-jest-transformer] (WARN) Define `ts-jest` config under `globals` is deprecated. Please do
+transform: {
+    <transform_regex>: ['ts-jest', { /* ts-jest config goes here in Jest */ }],
+},
+See more at https://kulshekhar.github.io/ts-jest/docs/getting-started/presets#advanced
+(node:29572) Warning: `--localstorage-file` was provided without a valid path
+(Use `node --trace-warnings ...` to show where the warning was created)
+FAIL .jitcatch/tests/catching_test_1773843230747.test.ts
+  ● JiTCatch: formatAmount › should correctly format amount when decimals are zero
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "$100"
+    Received: "$1.00"
+
+      12 |       USD: { symbol: '$', decimals: 0 }
+      13 |     };
+    > 14 |     expect(formatAmount(100, "USD")).toBe("$100");
+         |                                      ^
+      15 |   });
+      16 |
+      17 |   // Hypothesis: The function should correctly format amounts with decimals.
+
+      at Object.<anonymous> (.jitcatch/tests/catching_test_1773843230747.test.ts:14:38)
+
+Test Suites: 1 failed, 1 total
+Tests:       1 failed, 4 passed, 5 total
+Snapshots:   0 total
+Time:        0.77 s
+Ran all test suites matching /Users/vivek/Desktop/jitcatch/sample-repos/js-sdk-repo/.jitcatch/tests/catching_test_1773843230747.test.ts.
+
+
+PR error: Expected: "$100", Received: "$1.00"

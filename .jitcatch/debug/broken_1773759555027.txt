@@ -1,0 +1,121 @@
+Function: validateCurrency
+Hypothesis: should return false for null input
+Classification: broken
+Base status: fail
+PR status: fail
+
+=== TEST CODE ===
+import { validateCurrency } from './src/utils/currency';
+
+describe("JiTCatch: validateCurrency", () => {
+  // Hypothesis: The function should return false when the input is null.
+  it("should return false for null input", () => {
+    expect(validateCurrency(null)).toBe(false);
+  });
+
+  // Hypothesis: The function should return false when the input is undefined.
+  it("should return false for undefined input", () => {
+    expect(validateCurrency(undefined)).toBe(false);
+  });
+
+  // Hypothesis: The function should return false for an empty string input.
+  it("should return false for empty string input", () => {
+    expect(validateCurrency("")).toBe(false);
+  });
+
+  // Hypothesis: The function should handle non-string inputs gracefully without throwing errors.
+  it("should return false for non-string input", () => {
+    expect(validateCurrency(123 as any)).toBe(false);
+  });
+
+  // Hypothesis: The function should return false for a string that is not in SUPPORTED_CURRENCIES.
+  it("should return false for unsupported currency", () => {
+    expect(validateCurrency("XYZ")).toBe(false);
+  });
+});
+
+=== BASE OUTPUT ===
+(node:5364) Warning: `--localstorage-file` was provided without a valid path
+(Use `node --trace-warnings ...` to show where the warning was created)
+FAIL .jitcatch/tests/catching_test_1773759552801.test.ts
+  ● JiTCatch: validateCurrency › should return false for non-string input
+
+    TypeError: currency.toUpperCase is not a function
+
+      10 | export function validateCurrency(currency: string | null | undefined): boolean {
+      11 |   if (!currency) return false;
+    > 12 |   return currency.toUpperCase() in SUPPORTED_CURRENCIES;
+         |                   ^
+      13 | }
+      14 |
+      15 | export function formatAmount(amountInSmallestUnit: number, currency: string): string {
+
+      at validateCurrency (src/utils/currency.ts:12:19)
+      at Object.<anonymous> (.jitcatch/tests/catching_test_1773759552801.test.ts:21:28)
+
+Test Suites: 1 failed, 1 total
+Tests:       1 failed, 4 passed, 5 total
+Snapshots:   0 total
+Time:        0.737 s
+Ran all test suites matching /Users/vivek/Desktop/jitcatch/sample-repos/js-sdk-repo/.jitcatch/base/.jitcatch/tests/catching_test_1773759552801.test.ts.
+
+
+Base error: currency.toUpperCase is not a function
+
+=== PR OUTPUT ===
+(node:5399) Warning: `--localstorage-file` was provided without a valid path
+(Use `node --trace-warnings ...` to show where the warning was created)
+FAIL .jitcatch/tests/catching_test_1773759553917.test.ts
+  ● JiTCatch: validateCurrency › should return false for null input
+
+    TypeError: Cannot read properties of null (reading 'toUpperCase')
+
+       9 |
+      10 | export function validateCurrency(currency: string | null | undefined): boolean {
+    > 11 |   return currency.toUpperCase() in SUPPORTED_CURRENCIES;
+         |                   ^
+      12 | }
+      13 |
+      14 | export function formatAmount(amountInSmallestUnit: number, currency: string): string {
+
+      at validateCurrency (src/utils/currency.ts:11:19)
+      at Object.<anonymous> (.jitcatch/tests/catching_test_1773759553917.test.ts:6:28)
+
+  ● JiTCatch: validateCurrency › should return false for undefined input
+
+    TypeError: Cannot read properties of undefined (reading 'toUpperCase')
+
+       9 |
+      10 | export function validateCurrency(currency: string | null | undefined): boolean {
+    > 11 |   return currency.toUpperCase() in SUPPORTED_CURRENCIES;
+         |                   ^
+      12 | }
+      13 |
+      14 | export function formatAmount(amountInSmallestUnit: number, currency: string): string {
+
+      at validateCurrency (src/utils/currency.ts:11:19)
+      at Object.<anonymous> (.jitcatch/tests/catching_test_1773759553917.test.ts:11:28)
+
+  ● JiTCatch: validateCurrency › should return false for non-string input
+
+    TypeError: currency.toUpperCase is not a function
+
+       9 |
+      10 | export function validateCurrency(currency: string | null | undefined): boolean {
+    > 11 |   return currency.toUpperCase() in SUPPORTED_CURRENCIES;
+         |                   ^
+      12 | }
+      13 |
+      14 | export function formatAmount(amountInSmallestUnit: number, currency: string): string {
+
+      at validateCurrency (src/utils/currency.ts:11:19)
+      at Object.<anonymous> (.jitcatch/tests/catching_test_1773759553917.test.ts:21:28)
+
+Test Suites: 1 failed, 1 total
+Tests:       3 failed, 2 passed, 5 total
+Snapshots:   0 total
+Time:        0.715 s
+Ran all test suites matching /Users/vivek/Desktop/jitcatch/sample-repos/js-sdk-repo/.jitcatch/tests/catching_test_1773759553917.test.ts.
+
+
+PR error: Cannot read properties of null (reading 'toUpperCase')

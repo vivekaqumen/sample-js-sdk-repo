@@ -1,0 +1,78 @@
+Function: convertCurrency
+Hypothesis: should throw an error for invalid source currency code
+Classification: broken
+Failure kind: infra_error
+Base status: fail
+PR status: pass
+
+=== TEST CODE ===
+import { convertCurrency } from './src/utils/currency';
+
+// Hypothesis: Catches incorrect validation function used for currency codes
+describe('JiTCatch: convertCurrency', () => {
+  it('should throw an error for invalid source currency code', () => {
+    expect(() => convertCurrency(100, 'INVALID', 'USD', 1.2)).toThrowError();
+  });
+
+  it('should throw an error for invalid target currency code', () => {
+    expect(() => convertCurrency(100, 'USD', 'INVALID', 1.2)).toThrowError();
+  });
+
+  it('should not throw an error for valid currency codes', () => {
+    expect(() => convertCurrency(100, 'USD', 'EUR', 1.2)).not.toThrow();
+  });
+});
+
+=== BASE OUTPUT ===
+ts-jest[ts-jest-transformer] (WARN) Define `ts-jest` config under `globals` is deprecated. Please do
+transform: {
+    <transform_regex>: ['ts-jest', { /* ts-jest config goes here in Jest */ }],
+},
+See more at https://kulshekhar.github.io/ts-jest/docs/getting-started/presets#advanced
+(node:37739) Warning: `--localstorage-file` was provided without a valid path
+(Use `node --trace-warnings ...` to show where the warning was created)
+FAIL .jitcatch/tests/catching_test_1773861320242.test.ts
+  JiTCatch: convertCurrency
+    ✕ should throw an error for invalid source currency code
+    ✕ should throw an error for invalid target currency code
+    ✓ should not throw an error for valid currency codes
+
+  ● JiTCatch: convertCurrency › should throw an error for invalid source currency code
+
+    TypeError: expect(...).toThrowError is not a function
+
+      4 | describe('JiTCatch: convertCurrency', () => {
+      5 |   it('should throw an error for invalid source currency code', () => {
+    > 6 |     expect(() => convertCurrency(100, 'INVALID', 'USD', 1.2)).toThrowError();
+        |                                                               ^
+      7 |   });
+      8 |
+      9 |   it('should throw an error for invalid target currency code', () => {
+
+      at Object.<anonymous> (.jitcatch/tests/catching_test_1773861320242.test.ts:6:63)
+
+  ● JiTCatch: convertCurrency › should throw an error for invalid target currency code
+
+    TypeError: expect(...).toThrowError is not a function
+
+       8 |
+       9 |   it('should throw an error for invalid target currency code', () => {
+    > 10 |     expect(() => convertCurrency(100, 'USD', 'INVALID', 1.2)).toThrowError();
+         |                                                               ^
+      11 |   });
+      12 |
+      13 |   it('should not throw an error for valid currency codes', () => {
+
+      at Object.<anonymous> (.jitcatch/tests/catching_test_1773861320242.test.ts:10:63)
+
+Test Suites: 1 failed, 1 total
+Tests:       2 failed, 1 passed, 3 total
+Snapshots:   0 total
+Time:        0.728 s
+Ran all test suites matching /Users/vivek/Desktop/jitcatch/sample-repos/js-sdk-repo/.jitcatch/base/.jitcatch/tests/catching_test_1773861320242.test.ts.
+
+
+Base error: expect(...).toThrowError is not a function
+
+=== PR OUTPUT ===
+(skipped — base failed pre-flight)
